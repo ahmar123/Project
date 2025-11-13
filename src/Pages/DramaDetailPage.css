@@ -1,0 +1,557 @@
+.drama-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  z-index: 1000;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease-in-out;
+  padding-top: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drama-detail-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #1f2937;
+}
+
+/* Back button */
+.back-btn {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3);
+}
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px 0 rgba(59, 130, 246, 0.4);
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.share-btn,
+.close-btn {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3);
+}
+
+.share-btn:hover,
+.close-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px 0 rgba(59, 130, 246, 0.4);
+}
+
+/* Main Content */
+.drama-detail-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Left Side - Poster */
+.drama-poster-section {
+  position: sticky;
+  top: 2rem;
+}
+
+.drama-poster-large {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.poster-large-image {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+}
+
+.large-rating-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 14px 0 rgba(251, 191, 36, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+/* Action Buttons */
+.drama-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.play-btn,
+.watchlist-btn,
+.download-btn {
+  padding: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.play-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);
+}
+
+.play-btn:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px 0 rgba(16, 185, 129, 0.4);
+}
+
+.watchlist-btn {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+}
+
+.watchlist-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.watchlist-btn.added {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.download-btn {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+  border: 1px solid #6b7280;
+}
+
+.download-btn:hover {
+  background: rgba(107, 114, 128, 0.2);
+}
+
+/* User Rating */
+.user-rating-section {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1.5rem; /* Adjusted padding */
+  border-radius: 1.5rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+  backdrop-filter: blur(20px);
+  /* Removed margin-bottom as it will be part of a grid/flex container */
+}
+
+.user-rating-section h4 {
+  margin-bottom: 1rem;
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.star-rating {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.star {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: all 0.2s;
+}
+
+.star.filled {
+  color: #fbbf24;
+  transform: scale(1.1);
+}
+
+.star:hover {
+  opacity: 0.8;
+  transform: scale(1.2);
+}
+
+.rating-text {
+  color: #fbbf24;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Rating Feedback Section */
+.rating-feedback {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.submit-rating-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.submit-rating-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.submit-rating-btn:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.rating-success {
+  color: #10b981;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Favorite Button Styles */
+.favorite-btn {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  border: 2px solid #60a5fa;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e40af;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 200px;
+}
+
+.favorite-btn:hover {
+  background: linear-gradient(135deg, #bfdbfe, #93c5fd);
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.favorite-btn.favorited {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  border-color: #1e40af;
+  color: white;
+}
+
+.favorite-btn.favorited:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  border-color: #1d4ed8;
+}
+
+.favorite-btn:disabled {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Right Side - Info */
+.drama-info-section {
+  padding-left: 1rem;
+}
+
+.drama-title-section {
+  margin-bottom: 2rem;
+}
+
+.drama-title-large {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  color: #1e40af;
+  text-shadow: none;
+}
+
+.drama-meta-large {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.year-badge,
+.genre-badge {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.rating-info {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+/* Synopsis */
+.drama-synopsis {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+  margin-bottom: 2rem;
+}
+
+.drama-synopsis h3 {
+  color: #1e40af;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.drama-synopsis p {
+  line-height: 1.7;
+  color: #4b5563;
+  font-size: 1.1rem;
+}
+
+/* Crew and Rating Section */
+.drama-crew-and-rating {
+  /* Renamed from drama-cast-crew for clarity */
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two columns for crew and rating */
+  gap: 2rem;
+  margin-bottom: 2rem; /* Add margin to separate from other sections */
+}
+
+.crew-section {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+}
+
+.crew-section h4 {
+  margin: 0 0 1rem 0;
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.crew-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.crew-member {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background: rgba(248, 250, 252, 0.8);
+  border-radius: 1rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+  transition: all 0.3s ease;
+}
+
+.crew-member:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2);
+}
+
+.crew-role {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.crew-name {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Trailer Modal */
+.trailer-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.trailer-content {
+  background: rgba(240, 253, 244, 0.95);
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(34, 197, 94, 0.3);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.trailer-placeholder {
+  text-align: center;
+  padding: 2rem;
+}
+
+.trailer-placeholder h3 {
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.fake-video-player {
+  background: #000;
+  height: 300px;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: end;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+}
+
+.video-controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .drama-detail-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .drama-poster-section {
+    position: static;
+  }
+
+  .drama-crew-and-rating {
+    /* Adjusted for smaller screens */
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .drama-detail-container {
+    padding: 1rem;
+  }
+
+  .drama-title-large {
+    font-size: 2rem;
+  }
+
+  .episodes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drama-meta-large {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .drama-detail-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    justify-content: space-between;
+  }
+
+  .drama-actions {
+    gap: 0.75rem;
+  }
+
+  .play-btn,
+  .watchlist-btn,
+  .download-btn {
+    padding: 0.75rem;
+  }
+}
+
